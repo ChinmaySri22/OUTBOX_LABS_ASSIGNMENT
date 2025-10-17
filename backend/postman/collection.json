@@ -1,0 +1,96 @@
+{
+  "info": {
+    "name": "IMAP-ES Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Add Account",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/accounts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"host\": \"imap.gmail.com\",\n  \"port\": 993,\n  \"secure\": true,\n  \"user\": \"your-first@gmail.com\",\n  \"pass\": \"app-password-1\",\n  \"id\": \"acct1\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Trigger Backfill",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/sync/acct1"
+      }
+    },
+    {
+      "name": "Search Emails",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/search?q=interview&account=acct1",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","search"],
+          "query": [
+            {"key":"q","value":"interview"},
+            {"key":"account","value":"acct1"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/status"
+      }
+    },
+    {
+      "name": "Get Emails by Label",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/emails?label=Interested"
+      }
+    },
+    {
+      "name": "Manual Relabel",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/emails/sample:s1/label",
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"Interested\",\n  \"confidence\": 0.92\n}" }
+      }
+    },
+    {
+      "name": "Labels Catalog",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/labels"
+      }
+    },
+    {
+      "name": "RAG Ingest",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/rag/ingest",
+        "body": { "mode": "raw", "raw": "[{\n  \"id\": \"reachinbox\",\n  \"title\": \"ReachInbox Outreach Playbook\",\n  \"content\": \"If lead is interested, share meeting: https://cal.com/example\"\n}]" }
+      }
+    },
+    {
+      "name": "RAG Query",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/rag/query",
+        "body": { "mode": "raw", "raw": "{\n  \"emailId\": \"sample:s1\",\n  \"k\": 3\n}" }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ]
+}
+
+
+

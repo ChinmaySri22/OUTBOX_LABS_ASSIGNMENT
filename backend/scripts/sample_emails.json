@@ -1,0 +1,14 @@
+[
+  { "id": "s1", "subject": "Interested to proceed with interview", "from": "alice@example.com", "body": "I am interested and available this week to move forward." },
+  { "id": "s2", "subject": "Calendar invite: Google Meet", "from": "hr@example.com", "body": "Meeting booked with Zoom link attached." },
+  { "id": "s3", "subject": "Not interested at this time", "from": "bob@example.com", "body": "Thanks, but I must decline." },
+  { "id": "s4", "subject": "Out of office until next Monday", "from": "carol@example.com", "body": "Auto-reply: I am on vacation." },
+  { "id": "s5", "subject": "You are a winner! Free money now", "from": "spam@spam.com", "body": "Bitcoin and crypto giveaway." },
+  { "id": "s6", "subject": "Following up to proceed", "from": "dave@example.com", "body": "We can schedule the next steps." },
+  { "id": "s7", "subject": "Decline invitation", "from": "eve@example.com", "body": "I am no longer interested." },
+  { "id": "s8", "subject": "Zoom link confirmation", "from": "ops@example.com", "body": "Meeting confirmed. Here is your link." },
+  { "id": "s9", "subject": "OOO", "from": "frank@example.com", "body": "Auto reply: out of office until 10th." },
+  { "id": "s10", "subject": "General inquiry", "from": "info@example.com", "body": "What are your hiring timelines?" }
+]
+
+
